@@ -117,7 +117,7 @@ export const homeFaqItems = [
   {
     question: "What are SpeedZone Motorsports' hours?",
     answer:
-      "We're open Monday through Friday, 10am to 4pm, and Saturday by appointment.",
+      "We're open Monday through Saturday, 10am to 6pm, and Sunday by appointment only.",
   },
   {
     question: "Where is SpeedZone Motorsports located?",
@@ -532,15 +532,15 @@ export function HomePageContent({
               <dl className="hours-list">
                 <div>
                   <dt>Mon–Fri</dt>
-                  <dd>10:00 AM–4:00 PM</dd>
+                  <dd>10:00 AM–6:00 PM</dd>
                 </div>
                 <div>
                   <dt>Saturday</dt>
-                  <dd>By appointment</dd>
+                  <dd>10:00 AM–6:00 PM</dd>
                 </div>
                 <div>
                   <dt>Sunday</dt>
-                  <dd>Closed</dd>
+                  <dd>By appointment only</dd>
                 </div>
               </dl>
             </article>

@@ -4,7 +4,7 @@ export function GET() {
 Used vehicle dealership in Worcester, Massachusetts.
 Phone: (508) 826-9405
 Address: 1094 Main St, Worcester, MA 01603
-Hours: Monday-Friday 10am-4pm, Saturday by appointment
+Hours: Monday-Saturday 10am-6pm, Sunday by appointment only
 
 - [Home](https://www.speedzonems.com/)
 - [Vehicle availability](https://www.speedzonems.com/inventory)
