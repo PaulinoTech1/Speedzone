@@ -59,9 +59,9 @@ const dealerStructuredData = {
   },
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
-    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
     opens: "10:00",
-    closes: "16:00",
+    closes: "18:00",
   },
   sameAs: [
     "https://www.instagram.com/speedzone_motorsports/",

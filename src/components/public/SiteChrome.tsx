@@ -32,7 +32,7 @@ export function SiteHeader({ currentPage = "home" }: SiteChromeProps) {
             <a href={directionsUrl} target="_blank" rel="noopener">
               1094 Main St, Worcester, MA
             </a>
-            <span>Mon–Fri 10am–4pm · Sat by appointment · Closed Sun</span>
+            <span>Mon–Sat 10am–6pm · Sun by appointment only</span>
           </div>
         </div>
 
