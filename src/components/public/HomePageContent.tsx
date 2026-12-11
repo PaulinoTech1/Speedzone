@@ -1,5 +1,6 @@
 import { CarCareTips } from "./CarCareTips";
 import { InventoryCarousel } from "./InventoryCarousel";
+import { ScrollMotion } from "./ScrollMotion";
 import type { InventorySlide } from "@/lib/inventory-carousel";
 import Link from "next/link";
 
@@ -117,7 +118,7 @@ export const homeFaqItems = [
   {
     question: "What are SpeedZone Motorsports' hours?",
     answer:
-      "We're open Monday through Friday, 10am to 4pm, and Saturday by appointment.",
+      "We're open Monday through Saturday, 10am to 6pm, and Sunday by appointment only.",
   },
   {
     question: "Where is SpeedZone Motorsports located?",
@@ -150,7 +151,8 @@ export function HomePageContent({
   inventorySlides?: InventorySlide[];
 }) {
   return (
-    <main id="main">
+    <main id="main" className="motion-page">
+      <ScrollMotion />
       <section className="hero" id="top" aria-labelledby="hero-title">
         <div className="hero-grid" aria-hidden="true" />
         <div className="shell hero-content">
@@ -208,14 +210,14 @@ export function HomePageContent({
           aria-labelledby="lot-now-title"
         >
           <div className="shell">
-            <p className="section-kicker">On the lot now</p>
-            <h2 id="lot-now-title">
+            <p className="section-kicker" data-scroll-reveal>On the lot now</p>
+            <h2 id="lot-now-title" data-scroll-reveal>
               Fresh arrivals,
               <br />
               <span>right now.</span>
             </h2>
             <InventoryCarousel vehicles={inventorySlides} />
-            <div className="action-row">
+            <div className="action-row" data-scroll-reveal>
               <Link className="button button-primary" href="/inventory">
                 See full inventory
               </Link>
@@ -231,7 +233,7 @@ export function HomePageContent({
       >
         <div className="shell">
           <div className="arrivals-panel">
-            <div className="arrivals-copy">
+            <div className="arrivals-copy" data-scroll-reveal>
               <p className="section-kicker">Latest arrivals</p>
               <h2 id="arrivals-title">
                 A fresh lot.
@@ -255,7 +257,7 @@ export function HomePageContent({
                 </a>
               </div>
             </div>
-            <aside className="lot-card" aria-labelledby="lot-card-title">
+            <aside className="lot-card" data-scroll-reveal aria-labelledby="lot-card-title">
               <span className="lot-card-label">On the lot</span>
               <h3 id="lot-card-title">Affordable sedans, SUVs &amp; trucks</h3>
               <p>
@@ -275,7 +277,7 @@ export function HomePageContent({
         id="about"
         aria-labelledby="story-title"
       >
-        <div className="shell narrow-shell">
+        <div className="shell narrow-shell" data-scroll-reveal>
           <p className="section-kicker centered">New management</p>
           <h2 id="story-title" className="centered">
             A new chapter for <span>SpeedZone.</span>
@@ -306,7 +308,7 @@ export function HomePageContent({
         aria-labelledby="why-title"
       >
         <div className="shell">
-          <div className="section-heading">
+          <div className="section-heading" data-scroll-reveal>
             <div>
               <p className="section-kicker">Why SpeedZone</p>
               <h2 id="why-title">
@@ -322,7 +324,7 @@ export function HomePageContent({
           </div>
 
           <div className="feature-grid">
-            <article className="feature-card">
+            <article className="feature-card" data-scroll-reveal>
               <span className="feature-number">01</span>
               <h3>Competitive prices</h3>
               <p>
@@ -330,7 +332,7 @@ export function HomePageContent({
                 understand the value before you buy.
               </p>
             </article>
-            <article className="feature-card">
+            <article className="feature-card" data-scroll-reveal>
               <span className="feature-number">02</span>
               <h3>Quality inspected</h3>
               <p>
@@ -338,7 +340,7 @@ export function HomePageContent({
                 shop with more confidence.
               </p>
             </article>
-            <article className="feature-card">
+            <article className="feature-card" data-scroll-reveal>
               <span className="feature-number">03</span>
               <h3>No-pressure sales</h3>
               <p>
@@ -348,7 +350,7 @@ export function HomePageContent({
             </article>
           </div>
 
-          <aside className="review-panel" aria-label="Google reviews">
+          <aside className="review-panel" data-scroll-reveal aria-label="Google reviews">
             <div>
               <div className="stars">
                 <span role="img" aria-label="Five out of five stars">
@@ -379,7 +381,7 @@ export function HomePageContent({
         aria-labelledby="maintenance-title"
       >
         <div className="shell">
-          <div className="section-heading">
+          <div className="section-heading" data-scroll-reveal>
             <div>
               <p className="section-kicker">Protect your investment</p>
               <h2 id="maintenance-title">
@@ -395,7 +397,7 @@ export function HomePageContent({
             </p>
           </div>
 
-          <div className="investment-panel">
+          <div className="investment-panel" data-scroll-reveal>
             <div className="investment-copy">
               <p className="investment-label">The maintenance mindset</p>
               <h3>Protect the miles you have already paid for.</h3>
@@ -456,7 +458,7 @@ export function HomePageContent({
 
       <section className="section faq" id="faq" aria-labelledby="faq-title">
         <div className="shell">
-          <div className="section-heading">
+          <div className="section-heading" data-scroll-reveal>
             <div>
               <p className="section-kicker">Common questions</p>
               <h2 id="faq-title">
@@ -492,7 +494,7 @@ export function HomePageContent({
         aria-labelledby="contact-title"
       >
         <div className="shell contact-layout">
-          <div className="contact-intro">
+          <div className="contact-intro" data-scroll-reveal>
             <p className="section-kicker">Visit SpeedZone</p>
             <h2 id="contact-title">
               Your next ride
@@ -519,7 +521,7 @@ export function HomePageContent({
           </div>
 
           <div className="contact-cards">
-            <article>
+            <article data-scroll-reveal>
               <span>Location</span>
               <h3>1094 Main St</h3>
               <p>Worcester, MA 01603</p>
@@ -527,24 +529,24 @@ export function HomePageContent({
                 Get directions →
               </a>
             </article>
-            <article>
+            <article data-scroll-reveal>
               <span>Hours</span>
               <dl className="hours-list">
                 <div>
                   <dt>Mon–Fri</dt>
-                  <dd>10:00 AM–4:00 PM</dd>
+                  <dd>10:00 AM–6:00 PM</dd>
                 </div>
                 <div>
                   <dt>Saturday</dt>
-                  <dd>By appointment</dd>
+                  <dd>10:00 AM–6:00 PM</dd>
                 </div>
                 <div>
                   <dt>Sunday</dt>
-                  <dd>Closed</dd>
+                  <dd>By appointment only</dd>
                 </div>
               </dl>
             </article>
-            <article>
+            <article data-scroll-reveal>
               <span>Contact</span>
               <h3>
                 <a href="tel:+15088269405">(508) 826-9405</a>

@@ -1,4 +1,4 @@
-export const appointmentTimes = ["10:00 AM", "11:30 AM", "1:00 PM", "2:30 PM", "4:00 PM"] as const;
+export const appointmentTimes = ["10:00 AM", "11:30 AM", "1:00 PM", "2:30 PM", "4:00 PM", "5:30 PM"] as const;
 
 export type TestDriveFields = {
   name: string;
@@ -40,7 +40,6 @@ export function validateTestDriveFields(fields: TestDriveFields) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   if (Number.isNaN(selectedDate.getTime()) || selectedDate < today) return "Choose a future appointment date.";
-  if (selectedDate.getDay() === 0) return "Sunday appointments are unavailable. Please choose another day.";
 
   return null;
 }
