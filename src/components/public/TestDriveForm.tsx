@@ -5,9 +5,9 @@ import { FormEvent, useMemo, useRef, useState } from "react";
 import { getTestDriveFields, validateTestDriveFields } from "@/lib/test-drive-validation";
 
 const hours = [
-  ["Monday–Friday", "10:00 AM–4:00 PM"],
-  ["Saturday", "By appointment"],
-  ["Sunday", "Closed"],
+  ["Monday–Friday", "10:00 AM–6:00 PM"],
+  ["Saturday", "10:00 AM–6:00 PM"],
+  ["Sunday", "By appointment only"],
 ];
 
 export function TestDriveForm() {
@@ -119,6 +119,7 @@ export function TestDriveForm() {
             <option>1:00 PM</option>
             <option>2:30 PM</option>
             <option>4:00 PM</option>
+            <option>5:30 PM</option>
           </select>
         </label>
       </div>

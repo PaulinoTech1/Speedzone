@@ -4,9 +4,9 @@ import { SteeringWheel } from "@/components/public/SteeringWheel";
 import { TestDriveForm } from "@/components/public/TestDriveForm";
 
 const dealershipHours = [
-  ["Monday–Friday", "10:00 AM–4:00 PM"],
-  ["Saturday", "By appointment"],
-  ["Sunday", "Closed"],
+  ["Monday–Friday", "10:00 AM–6:00 PM"],
+  ["Saturday", "10:00 AM–6:00 PM"],
+  ["Sunday", "By appointment only"],
 ] as const;
 
 export const metadata: Metadata = {
@@ -41,7 +41,7 @@ export default function TestDrivePage() {
                   </div>
                 ))}
               </dl>
-              <p className="hours-note">Sunday appointments are not available.</p>
+              <p className="hours-note">Sunday visits are by appointment only and require confirmation.</p>
             </div>
           </div>
           <TestDriveForm />
