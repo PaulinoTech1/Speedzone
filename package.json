@@ -63,7 +63,7 @@
     "eslint-config-next": "16.4.3",
     "js-yaml": "^5.4.3",
     "typescript": "5.9.3",
-    "vercel": "^59.16.0",
+    "vercel": "^69.4.0",
     "vitest": "4.1.12"
   }
 }
