@@ -2,12 +2,26 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const validate = require('./tar-boundary.cjs');
-const root = path.resolve(__dirname, '../node_modules/tar');
-if (!fs.existsSync(root)) {
-  // tar belongs to the development-only Vercel CLI.
-  if (!fs.existsSync(path.resolve(__dirname, '../node_modules/vercel'))) process.exit(0);
-  throw new Error('Expected Vercel tar dependency is missing.');
+// Vercel CLI 69 dropped its tar dependency. Patch every installed tar copy
+// (hoisted or nested); skip only when no tar is installed at all, because
+// then there is no extraction surface left to guard.
+function discover(directory, name, found = []) {
+  if (!fs.existsSync(directory)) return found;
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    if (!entry.isDirectory() || entry.name.startsWith('.')) continue;
+    const location = path.join(directory, entry.name);
+    if (entry.name.startsWith('@')) { discover(location, name, found); continue; }
+    if (entry.name === name) found.push(location);
+    discover(path.join(location, 'node_modules'), name, found);
+  }
+  return found;
 }
+const roots = discover(path.resolve(__dirname, '../node_modules'), 'tar');
+if (!roots.length) {
+  console.log('No tar installation found; extraction boundary guard not needed.');
+  process.exit(0);
+}
+for (const root of roots) {
 const marker = '    [CHECKPATH](entry) {\n';
 // A cached patch can originate from a Windows checkout or a Linux Git build.
 // Normalize only line endings; substantive guard changes must still fail closed.
@@ -36,3 +50,4 @@ for (const [mode, build] of [['import', 'esm'], ['require', 'commonjs']]) {
   entry.default = `./dist/${build}/index.js`;
 }
 fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
+}
