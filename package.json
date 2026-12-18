@@ -27,15 +27,19 @@
   "overrides": {
     "@tootallnate/once": "^2.0.1",
     "tar": "^7.5.11",
-    "smol-toml": "^1.7.1",
+    "smol-toml": "^1.9.0",
     "js-yaml": "$js-yaml",
     "minimatch@>=3 <4": "^3.1.5",
     "minimatch@>=10 <11": "^10.2.6",
     "sharp": "^0.35.5",
     "source-map-js": "^1.2.2",
-    "undici@>=5 <6": "^5.29.0",
+    "undici@>=5 <6": "^6.29.0",
     "undici@>=6 <7": "^6.28.1",
-    "@fastify/busboy": "^3.2.2"
+    "@vercel/cli-config": {
+      "zod": "^4.6.6"
+    },
+    "@fastify/busboy": "^3.2.2",
+    "cross-spawn@>=7 <8": "7.1.1"
   },
   "dependencies": {
     "@simplewebauthn/browser": "^14.0.0",
@@ -45,7 +49,7 @@
     "@vercel/blob": "^2.8.0",
     "argon2": "^0.44.0",
     "botid": "^1.5.11",
-    "next": "16.3.8",
+    "next": "16.4.6",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "resend": "^6.26.0"
@@ -56,10 +60,10 @@
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.4",
     "eslint": "^9.39.5",
-    "eslint-config-next": "16.3.8",
+    "eslint-config-next": "16.4.3",
     "js-yaml": "^5.4.3",
     "typescript": "5.9.3",
     "vercel": "^59.16.0",
-    "vitest": "4.1.11"
+    "vitest": "4.1.12"
   }
 }
