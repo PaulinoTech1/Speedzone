@@ -2780,3 +2780,116 @@ body:has(.error-page) {
 .admin-import { margin-bottom: 1.5rem; }
 .import-preview ul { margin: .25rem 0 .75rem; padding-left: 1.2rem; }
 .import-preview h3 { margin: .75rem 0 .25rem; font-size: 1rem; }
+
+/* Public browsing motion: short, one-shot effects; never hide unhydrated copy. */
+@keyframes speedzone-rise {
+  from { opacity: .74; translate: 0 .65rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes speedzone-start-line {
+  from { opacity: .25; transform: translateX(-12rem); }
+  to { opacity: .45; transform: translateX(0); }
+}
+
+@keyframes speedzone-photo-enter {
+  from { opacity: .72; }
+  to { opacity: 1; }
+}
+
+@keyframes speedzone-read-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-page .hero::after {
+    animation: speedzone-start-line 900ms cubic-bezier(.2, .75, .25, 1);
+  }
+
+  .motion-page .hero-actions,
+  .motion-page .proof-strip {
+    animation: speedzone-rise 480ms cubic-bezier(.2, .75, .25, 1);
+  }
+
+  .motion-page .scroll-motion-entered {
+    animation: speedzone-rise 460ms cubic-bezier(.2, .75, .25, 1);
+  }
+
+  .motion-page .feature-card.scroll-motion-entered:nth-child(2),
+  .motion-page .contact-cards > .scroll-motion-entered:nth-child(2) {
+    animation-duration: 540ms;
+  }
+
+  .motion-page .feature-card.scroll-motion-entered:nth-child(3),
+  .motion-page .contact-cards > .scroll-motion-entered:nth-child(3) {
+    animation-duration: 620ms;
+  }
+
+  .motion-page .inventory-carousel-slide:not([hidden]) .inventory-carousel-photo {
+    animation: speedzone-photo-enter 400ms ease-out;
+  }
+
+  .motion-page .inventory-carousel-dot {
+    transition: background-color 180ms ease, border-color 180ms ease, scale 180ms ease;
+  }
+
+  .motion-page .inventory-carousel-dot[aria-current="true"] {
+    scale: 1.15;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    /* A thin red racing stripe follows the reader's progress on long pages. */
+    body:has(.motion-page) .site-header::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 3px;
+      background: var(--red-bright);
+      transform-origin: left;
+      pointer-events: none;
+      animation: speedzone-read-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .motion-page .vehicle-card,
+  .motion-page .feature-card,
+  .motion-page .lot-card {
+    transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+  }
+
+  .motion-page .vehicle-card:hover,
+  .motion-page .lot-card:hover {
+    transform: translateY(-3px);
+    border-color: #64303a;
+    box-shadow: 0 .65rem 1.6rem rgb(217 0 27 / 10%);
+  }
+
+  .motion-page .inventory-carousel-cta > span {
+    display: inline-block;
+    transition: transform 180ms ease;
+  }
+
+  .motion-page .inventory-carousel-link:hover .inventory-carousel-cta > span,
+  .motion-page .inventory-carousel-link:focus-visible .inventory-carousel-cta > span {
+    transform: translateX(.25rem);
+  }
+}
+
+/* Also stop the existing looping checkered-button effect for this preference. */
+@media (prefers-reduced-motion: reduce) {
+  .button-inventory::before,
+  .button-inventory::after {
+    animation: none !important;
+  }
+
+  .motion-page .button:hover,
+  .motion-page .feature-card:hover,
+  .button-inventory:hover .button-flag,
+  .button-inventory:focus-visible .button-flag {
+    transform: none;
+  }
+}
