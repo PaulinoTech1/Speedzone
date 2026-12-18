@@ -22,7 +22,7 @@
     "migrate:inventory": "node scripts/migrate-inventory.mjs"
   },
   "engines": {
-    "node": "24.x"
+    "node": "^24.24.0"
   },
   "overrides": {
     "@tootallnate/once": "^2.0.1",
