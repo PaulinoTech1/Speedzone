@@ -4,7 +4,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const require = createRequire(import.meta.url);
-const modern = createRequire(new URL('../node_modules/@vercel/python-analysis/package.json', import.meta.url)).resolve('minimatch');
+const modern = createRequire(new URL('../node_modules/@typescript-eslint/typescript-estree/package.json', import.meta.url)).resolve('minimatch');
 const targets = [require.resolve('minimatch'), modern, path.resolve(path.dirname(modern), '../esm/index.js')];
 
 describe.each(targets)('%s glob execution budget', target => {

@@ -1,11 +1,26 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
 const fs = require('node:fs');
 const path = require('node:path');
-const root = path.resolve(__dirname, '../node_modules/smol-toml/dist');
-if (!fs.existsSync(root)) {
-  if (!fs.existsSync(path.resolve(__dirname, '../node_modules/vercel'))) process.exit(0);
-  throw new Error('Expected Vercel TOML dependency is missing.');
+// Vercel CLI 69 dropped its smol-toml dependency. Patch every installed
+// copy (hoisted or nested); skip only when none is installed at all.
+function discover(directory, name, found = []) {
+  if (!fs.existsSync(directory)) return found;
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    if (!entry.isDirectory() || entry.name.startsWith('.')) continue;
+    const location = path.join(directory, entry.name);
+    if (entry.name.startsWith('@')) { discover(location, name, found); continue; }
+    if (entry.name === name) found.push(location);
+    discover(path.join(location, 'node_modules'), name, found);
+  }
+  return found;
 }
+const roots = discover(path.resolve(__dirname, '../node_modules'), 'smol-toml')
+  .map(location => path.join(location, 'dist'));
+if (!roots.length) {
+  console.log('No smol-toml installation found; TOML guards not needed.');
+  process.exit(0);
+}
+for (const root of roots) {
 const ts = require('typescript');
 const marker = '// SpeedZone TOML EOF and cursor guards v2';
 const helpers = `
@@ -97,3 +112,4 @@ if (!types.includes('ERR_TOML_UNTERMINATED_COMMENT')) {
     col?: number;`));
 }
 console.log('Applied TOML EOF and cursor guards (CommonJS and ESM).');
+}
