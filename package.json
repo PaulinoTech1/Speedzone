@@ -38,7 +38,8 @@
     "@vercel/cli-config": {
       "zod": "^4.6.6"
     },
-    "@fastify/busboy": "^3.2.2"
+    "@fastify/busboy": "^3.2.2",
+    "cross-spawn@>=7 <8": "7.1.1"
   },
   "dependencies": {
     "@simplewebauthn/browser": "^14.0.0",
@@ -48,7 +49,7 @@
     "@vercel/blob": "^2.8.0",
     "argon2": "^0.44.0",
     "botid": "^1.5.11",
-    "next": "16.4.3",
+    "next": "16.4.6",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "resend": "^6.26.0"
