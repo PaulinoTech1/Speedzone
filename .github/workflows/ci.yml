@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ramen-wsl
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -42,7 +42,8 @@ jobs:
       - name: Production build
         run: npm run build
       - name: Install Playwright Chromium
-        run: npx playwright install --with-deps chromium
+        # OS libraries are already on the runner image. The runner user is not root.
+        run: npx playwright install chromium
       - name: Browser end-to-end tests
         run: npm run test:e2e
       - name: Validate standalone Security Console
