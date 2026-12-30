@@ -44,7 +44,7 @@ export default function AdminInventoryImport({ onApplied }: { onApplied: () => v
   return (
     <section className="admin-card admin-import" aria-labelledby="inventory-import-heading">
       <h2 id="inventory-import-heading">Import from DealerCenter</h2>
-      <p className="field-help">Upload a DealerCenter inventory CSV export. You will see every change before anything is saved. Customer and cost columns are discarded unread. Photos are not imported yet.</p>
+      <p className="field-help">Upload a DealerCenter inventory CSV export. You will see every change before anything is saved. Customer and cost columns are discarded unread. Photos are not imported yet. Export base vehicle prices before the dealer documentation fee; the website includes the fee in advertised prices.</p>
       <label>Inventory CSV<input type="file" accept=".csv,text/csv" disabled={busy} onChange={e => { void chooseFile(e.target.files?.[0]); e.currentTarget.value = ""; }} /></label>
       {fileName ? <p>Selected: {fileName}</p> : null}
       <label className="checkbox-label"><input type="checkbox" checked={fullImport} disabled={busy} onChange={e => { setFullImport(e.target.checked); setPreview(null); }} /> This file is my complete inventory (mark vehicles missing from it as sold)</label>

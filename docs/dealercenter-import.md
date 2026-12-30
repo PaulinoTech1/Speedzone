@@ -7,6 +7,7 @@ Admin → **Import from DealerCenter**. This needs a passkey session; password/s
 3. **Apply** commits exactly the previewed file. The request must send the preview's digest plus the catalog revision (If-Match). Any rows with errors block the apply.
 
 Rules:
+- Import base vehicle prices before the dealer fee. Public listings and advertising feeds automatically add the dealer documentation fee; do not include it in the import price as well.
 - Vehicles are matched by VIN, falling back to stock number.
 - DealerCenter owns the core fields and listing details. The site keeps the listing id/URL, photos, creation time and condition, and keeps its own description when the export has none.
 - "Complete inventory" mode marks vehicles that are missing from the file as **sold**; it never deletes them. Manual listings with no VIN or stock number are never touched.
