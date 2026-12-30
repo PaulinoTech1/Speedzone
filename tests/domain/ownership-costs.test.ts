@@ -1,12 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { estimateUpfrontCost, massachusettsFees } from "@/lib/domain/ownership-costs";
+import { advertisedVehiclePrice, dealerDocumentationFee, estimateUpfrontCost, massachusettsFees } from "@/lib/domain/ownership-costs";
 
 const fixedFees =
   massachusettsFees.titleFee +
   massachusettsFees.registrationFee +
-  massachusettsFees.inspectionFee +
-  massachusettsFees.documentationFee;
+  massachusettsFees.inspectionFee;
 
 describe("estimateUpfrontCost", () => {
   it("applies the Massachusetts 6.25% rate plus fixed RMV fees", () => {
@@ -40,4 +39,23 @@ describe("estimateUpfrontCost", () => {
       expect(Number.isNaN(result.total)).toBe(false);
     },
   );
+});
+
+
+describe("advertisedVehiclePrice", () => {
+  it("adds the $495 fee exactly once to active base prices, without changing sold history", () => {
+    expect(dealerDocumentationFee).toBe(495);
+    expect(advertisedVehiclePrice(15500, "available")).toBe(15995);
+    expect(advertisedVehiclePrice(4995, "pending")).toBe(5490);
+    expect(advertisedVehiclePrice(15000, "sold")).toBe(15000);
+    expect(advertisedVehiclePrice(0, "available")).toBe(0);
+  });
+
+  it("uses the full advertised price for tax and never adds the dealer fee again", () => {
+    const advertised = advertisedVehiclePrice(7000, "available");
+    const estimate = estimateUpfrontCost(advertised);
+    expect(estimate.price).toBe(7495);
+    expect(estimate.salesTax).toBe(468);
+    expect(estimate.total).toBe(8133);
+  });
 });

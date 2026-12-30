@@ -30,13 +30,13 @@ test("vehicle page ships Open Graph tags and Car JSON-LD from the CDN document c
   expect(csp).toContain("frame-ancestors 'none'");
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "2022 Honda Civic EX");
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", /\/inventory\/e2e-honda-civic$/);
-  await expect(page.locator('meta[property="og:description"]')).toHaveAttribute("content", /\$18,000 · 32,000 miles · Sedan/);
+  await expect(page.locator('meta[property="og:description"]')).toHaveAttribute("content", /\$18,495 · 32,000 miles · Sedan/);
   const script = page.locator('script[type="application/ld+json"]');
   await expect(script).toHaveCount(1);
   // JSON-LD is a data block, not script: CSP does not apply and cached HTML carries no nonce.
   expect(await script.getAttribute("nonce")).toBeNull();
   const data = JSON.parse((await script.textContent()) || "{}");
-  expect(data).toMatchObject({ "@type": "Car", name: "2022 Honda Civic EX", offers: { price: 18000, priceCurrency: "USD" } });
+  expect(data).toMatchObject({ "@type": "Car", name: "2022 Honda Civic EX", offers: { price: 18495, priceCurrency: "USD" } });
   expect(violations).toEqual([]);
 });
 

@@ -1,5 +1,6 @@
 import { BlobPreconditionFailedError, get, put } from "@vercel/blob";
 import { randomUUID } from "node:crypto";
+import { advertisedVehiclePrice } from "@/lib/domain/ownership-costs";
 import { maxInventoryPhotoCount } from "@/lib/inventory-photos";
 import { sanitizeVehicleDetails, validDetail, vehicleDetailKeys, type VehicleDetails } from "@/lib/vehicle-details";
 export * from "@/lib/vehicle-details";
@@ -64,8 +65,12 @@ function readBrowserFixture(): Vehicle[] | null {
   return mode === "empty" ? [] : [browserFixture];
 }
 
+/** Public listings and advertising feeds use the inclusive price. Admin snapshots remain base prices. */
 export async function readInventory(): Promise<Vehicle[]> {
-  return (await readInventorySnapshot()).vehicles;
+  return (await readInventorySnapshot()).vehicles.map(vehicle => ({
+    ...vehicle,
+    price: advertisedVehiclePrice(vehicle.price, vehicle.status),
+  }));
 }
 
 export async function readInventorySnapshot(): Promise<{ vehicles: Vehicle[]; revision: string }> {

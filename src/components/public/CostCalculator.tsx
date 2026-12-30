@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 
-import { estimateUpfrontCost, massachusettsFees } from "@/lib/domain/ownership-costs";
+import { dealerDocumentationFee, estimateUpfrontCost, massachusettsFees } from "@/lib/domain/ownership-costs";
 import { calculateMonthlyPayment, parseCalculatorInput } from "@/lib/domain/monthly-payment";
 
 const usd = new Intl.NumberFormat("en-US", {
@@ -31,7 +31,7 @@ export function CostCalculator() {
   return (
     <div className="cost-calculator">
       <div className="field">
-        <label htmlFor={`${fieldId}-price`}>Vehicle price</label>
+        <label htmlFor={`${fieldId}-price`}>Advertised vehicle price</label>
         <input
           id={`${fieldId}-price`}
           name="price"
@@ -52,7 +52,7 @@ export function CostCalculator() {
         </caption>
         <tbody>
           <tr>
-            <th scope="row">Vehicle price</th>
+            <th scope="row">Advertised vehicle price</th>
             <td>{usd.format(breakdown.price)}</td>
           </tr>
           <tr>
@@ -72,8 +72,8 @@ export function CostCalculator() {
             <td>{usd.format(breakdown.inspectionFee)}</td>
           </tr>
           <tr>
-            <th scope="row">Dealer documentation fee</th>
-            <td>{usd.format(breakdown.documentationFee)}</td>
+            <th scope="row">Dealer documentation fee ({usd.format(dealerDocumentationFee)})</th>
+            <td>Included in price</td>
           </tr>
         </tbody>
         <tfoot>
@@ -89,7 +89,7 @@ export function CostCalculator() {
       </table>}
 
       <p className="cost-note">
-        Estimate only, based on published Massachusetts rates. Your city or town also bills motor
+        The advertised vehicle price includes the dealer documentation fee. Estimate only, based on published Massachusetts rates. Your city or town also bills motor
         vehicle excise tax separately each year. Plate transfers, specialty plates, and insurance
         are not included.
       </p>

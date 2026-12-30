@@ -13,6 +13,8 @@ import {
   maxInventoryPhotoSize,
 } from "@/lib/inventory-photos";
 
+import { advertisedVehiclePrice, dealerDocumentationFee } from "@/lib/domain/ownership-costs";
+
 const empty = { vin: "", year: "", make: "", model: "", price: "", mileage: "", condition: "Used", status: "available", description: "", ...emptyVehicleDetails };
 const maxPhotoDimension = 2400;
 const webpQuality = 0.82;
@@ -482,8 +484,9 @@ export default function AdminInventory({ onAuthChange }: { onAuthChange?: (authe
               <label>Make<input value={form.make} onChange={(e) => setForm({ ...form, make: e.target.value })} required /></label>
               <label>Model<input value={form.model} onChange={(e) => setForm({ ...form, model: e.target.value })} required /></label>
             </div>
+            <p className="field-help">Enter the base price. The website automatically includes the ${dealerDocumentationFee} dealer fee in advertised prices.</p>
             <div className="form-row">
-              <label>Price<input type="number" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} required /></label>
+              <label>Base price (before dealer fee)<input type="number" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} required /></label>
               <label>Mileage<input type="number" value={form.mileage} onChange={(e) => setForm({ ...form, mileage: e.target.value })} required /></label>
               <label>Status<select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}><option value="available">Available</option><option value="pending">Pending</option><option value="sold">Sold</option></select></label>
             </div>
@@ -521,7 +524,7 @@ export default function AdminInventory({ onAuthChange }: { onAuthChange?: (authe
                     <div>
                       <strong>{vehicle.year} {vehicle.make} {vehicle.model}</strong>
                       {vehicle.vin && <span className="admin-vehicle-vin">VIN: {vehicle.vin}</span>}
-                      <span>{vehicle.status} · ${vehicle.price.toLocaleString()} · {vehicle.photos.length} photo{vehicle.photos.length === 1 ? "" : "s"}</span>
+                      <span>{vehicle.status} · Base: ${vehicle.price.toLocaleString()} · {vehicle.status !== "sold" && <>Advertised: ${advertisedVehiclePrice(vehicle.price, vehicle.status).toLocaleString()} · </>}{vehicle.photos.length} photo{vehicle.photos.length === 1 ? "" : "s"}</span>
                     </div>
                   </div>
                   {editingVehicleId === vehicle.id && editForms[vehicle.id] && (
@@ -530,7 +533,7 @@ export default function AdminInventory({ onAuthChange }: { onAuthChange?: (authe
                         {(["year", "make", "model"] as const).map((field) => <label key={field}>{field.slice(0, 1).toUpperCase() + field.slice(1)}<input type={field === "year" ? "number" : "text"} value={editForms[vehicle.id]?.[field] || ""} onChange={(event) => updateEditField(vehicle.id, field, event.target.value)} required /></label>)}
                       </div>
                       <div className="form-row">
-                        <label>Price<input type="number" min="0" value={editForms[vehicle.id]?.price || ""} onChange={(event) => updateEditField(vehicle.id, "price", event.target.value)} required /></label>
+                        <label>Base price (before dealer fee)<input type="number" min="0" value={editForms[vehicle.id]?.price || ""} onChange={(event) => updateEditField(vehicle.id, "price", event.target.value)} required /></label>
                         <label>Mileage<input type="number" min="0" value={editForms[vehicle.id]?.mileage || ""} onChange={(event) => updateEditField(vehicle.id, "mileage", event.target.value)} required /></label>
                         <label>Status<select value={editForms[vehicle.id]?.status || "available"} onChange={(event) => updateEditField(vehicle.id, "status", event.target.value)}><option value="available">Available</option><option value="pending">Pending</option><option value="sold">Sold</option></select></label>
                       </div>

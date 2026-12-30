@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 
+import { dealerDocumentationFee } from "@/lib/domain/ownership-costs";
 import { CostCalculator } from "@/components/public/CostCalculator";
 import { SiteFooter, SiteHeader } from "@/components/public/SiteChrome";
 
@@ -80,8 +81,8 @@ export default async function BuyingCostsPage() {
               What a Used Car <em>Really Costs</em>
             </h1>
             <p className="lead-intro">
-              The sticker price is not the whole story in Massachusetts. Here is exactly what gets
-              added on top, so you can budget before you shop instead of finding out at the counter.
+              Our advertised vehicle prices already include the dealer documentation fee. Estimate
+              taxes and applicable government and inspection charges before you shop.
             </p>
           </section>
 
@@ -117,10 +118,10 @@ export default async function BuyingCostsPage() {
                   seven days after registering to get it done.
                 </p>
 
-                <h3>Documentation fee &mdash; $300</h3>
+                <h3>Documentation fee &mdash; ${dealerDocumentationFee} (included)</h3>
                 <p>
-                  SpeedZone charges a $300 documentation fee for preparing and processing the vehicle
-                  purchase paperwork. This dealer fee is included in the calculator above.
+                  SpeedZone’s ${dealerDocumentationFee} documentation fee is included in the advertised vehicle price
+                  for preparing and processing the purchase paperwork. It is not added again in the calculator.
                 </p>
 
                 <h3>Excise tax &mdash; billed later</h3>
@@ -166,8 +167,8 @@ export default async function BuyingCostsPage() {
             <aside className="lead-info" aria-labelledby="cost-info-heading">
               <h2 id="cost-info-heading">Budgeting tips</h2>
               <ul>
-                <li>Set aside roughly 11&ndash;12% over the sticker price for tax and fees.</li>
-                <li>Ask what is already included before you agree to a price.</li>
+                <li>Use the advertised price to estimate sales tax and applicable registration, title and inspection charges.</li>
+                <li>The documentation fee is already included in our advertised prices.</li>
                 <li>Keep a cushion for tires, brakes, or an oil change after purchase.</li>
                 <li>Get an insurance quote on the exact vehicle before committing.</li>
               </ul>
